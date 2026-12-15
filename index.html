@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Mengenal Bumi, Matahari, dan Bulan - IPS SD Fase B</title>
+    <!-- Memuat Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts Fredoka & Nunito yang ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Font Awesome untuk ikon antarmuka -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Memuat Tone.js untuk efek suara interaktif tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        /* Pengaturan Font Utama */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Latar Belakang Bintang Berkelip */
+        .stars-bg {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fde047, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 160px 120px, #bae6fd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 230px 80px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 250px 250px;
+            animation: twinkle 5s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Animasi Mengambang (Floating) untuk Ilustrasi Planet */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 5s ease-in-out 1.5s infinite;
+        }
+
+        /* Animasi Rotasi Pelan */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+
+        /* Animasi Orbit Tata Surya Interaktif */
+        .orbit-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+        }
+        @media (min-width: 640px) {
+            .orbit-container {
+                width: 380px;
+                height: 380px;
+            }
+        }
+
+        .earth-orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 240px;
+            height: 240px;
+            margin-top: -120px;
+            margin-left: -120px;
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+        }
+
+        .earth-system {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            margin-top: -40px;
+            margin-left: -40px;
+            animation: orbit-earth 16s linear infinite;
+        }
+
+        .moon-orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 76px;
+            height: 76px;
+            margin-top: -38px;
+            margin-left: -38px;
+            border: 1px dotted rgba(253, 224, 71, 0.6);
+            border-radius: 50%;
+            animation: orbit-moon 4s linear infinite;
+        }
+
+        .paused-anim {
+            animation-play-state: paused !important;
+        }
+
+        @keyframes orbit-earth {
+            0% { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-moon {
+            0% { transform: rotate(0deg) translateX(38px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(38px) rotate(-360deg); }
+        }
+
+        /* Gaya Tombol 3D Ramah Anak */
+        .btn-kid {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+        }
+        .btn-kid:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        /* Transisi Halaman */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="stars-bg text-slate-800 flex flex-col justify-between">
+
+    <!-- HEADER NAVIGASI ATAS (Selalu Tampil kecuali di Halaman Pembuka) -->
+    <header id="top-navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-lg border-b-4 border-sky-400 px-3 py-2 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Tombol Beranda -->
+            <button onclick="goToPage('page-menu')" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-bold px-3 py-2 sm:px-4 rounded-2xl flex items-center gap-2 text-sm sm:text-base">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </button>
+
+            <!-- Judul Halaman Aktif -->
+            <div class="flex items-center gap-2 text-center">
+                <span class="bg-amber-100 text-amber-800 font-title font-bold px-3 py-1 rounded-full text-xs sm:text-base border-2 border-amber-300" id="header-title">
+                    Menu Utama
+                </span>
+            </div>
+
+            <!-- Kontrol Suara & Panduan Guru -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleTeacherModal(true)" class="btn-kid bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 py-2 rounded-2xl text-sm flex items-center gap-1" title="Petunjuk untuk Guru">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span class="hidden sm:inline">Panduan Guru</span>
+                </button>
+                <button id="btn-sound" onclick="toggleSound()" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-lg" title="Aktifkan/Matikan Suara">
+                    <i id="sound-icon" class="fas fa-volume-up"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA APLIKASI -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-5xl">
+
+            <!-- ========================================================= -->
+            <!-- 1. HALAMAN PEMBUKA (COVER)                                -->
+            <!-- ========================================================= -->
+            <section id="page-cover" class="page-section active text-center py-6">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-amber-400 relative overflow-hidden">
+                    <!-- Hiasan Sudut -->
+                    <div class="absolute -top-10 -left-10 w-32 h-32 bg-sky-200 rounded-full opacity-50"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-amber-200 rounded-full opacity-50"></div>
+
+                    <!-- Lencana Kelas -->
+                    <div class="inline-block bg-sky-100 text-sky-800 font-bold px-4 py-1.5 rounded-full text-sm sm:text-base mb-4 border-2 border-sky-300">
+                        🚀 Media Pembelajaran Interaktif IPS • SD Fase B (Kelas 3 & 4)
+                    </div>
+
+                    <!-- Judul Utama -->
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-amber-500 mb-3 leading-tight">
+                        Petualangan Mengenal<br>Bumi, Matahari, dan Bulan
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-xl max-w-2xl mx-auto mb-6 font-semibold">
+                        Ayo menjelajahi luar angkasa, mengamati keajaiban alam, bermain sambil belajar, dan menjadi Penjelajah Antariksa Hebat!
+                    </p>
+
+                    <!-- Ilustrasi Kartun 2D Tata Surya (SVG Custom Ramah Anak) -->
+                    <div class="flex justify-center items-center my-4">
+                        <svg class="w-full max-w-md h-56 sm:h-64" viewBox="0 0 500 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Garis Orbit -->
+                            <ellipse cx="250" cy="140" rx="210" ry="75" stroke="#93C5FD" stroke-width="3" stroke-dasharray="8 8"/>
+                            
+                            <!-- MATAHARI KARTUN (Kiri) -->
+                            <g class="animate-float">
+                                <circle cx="110" cy="120" r="55" fill="#FDE047"/>
+                                <circle cx="110" cy="120" r="45" fill="#FACC15"/>
+                                <!-- Sinar Matahari -->
+                                <path d="M110 45V58M110 182V195M35 120H48M172 120H185M57 67L66 76M154 164L163 173M163 67L154 76M66 164L57 173" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+                                <!-- Wajah Matahari -->
+                                <circle cx="95" cy="112" r="5" fill="#78350F"/>
+                                <circle cx="125" cy="112" r="5" fill="#78350F"/>
+                                <circle cx="88" cy="122" r="6" fill="#FB923C" opacity="0.6"/>
+                                <circle cx="132" cy="122" r="6" fill="#FB923C" opacity="0.6"/>
+                                <path d="M98 126Q110 138 122 126" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- BUMI KARTUN (Tengah Kanan) -->
+                            <g class="animate-float-delayed">
+                                <circle cx="295" cy="135" r="44" fill="#38BDF8"/>
+                                <!-- Benua Hijau -->
+                                <path d="M270 115C278 105 292 108 295 118C298 128 282 135 275 130C268 125 265 122 270 115Z" fill="#4ADE80"/>
+                                <path d="M305 135C315 130 328 138 325 152C322 165 305 168 300 158C295 148 298 140 305 135Z" fill="#4ADE80"/>
+                                <path d="M275 152C282 148 290 155 288 164C285 170 272 168 270 160Z" fill="#4ADE80"/>
+                                <!-- Wajah Bumi -->
+                                <circle cx="283" cy="130" r="4" fill="#1E3A8A"/>
+                                <circle cx="307" cy="130" r="4" fill="#1E3A8A"/>
+                                <path d="M287 140Q295 148 303 140" stroke="#1E3A8A" stroke-width="3.5" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- BULAN KARTUN (Kanan Atas) -->
+                            <g class="animate-float">
+                                <circle cx="405" cy="95" r="26" fill="#F1F5F9"/>
+                                <circle cx="395" cy="85" r="5" fill="#CBD5E1"/>
+                                <circle cx="415" cy="105" r="6" fill="#CBD5E1"/>
+                                <circle cx="412" cy="82" r="3" fill="#CBD5E1"/>
+                                <!-- Wajah Bulan -->
+                                <circle cx="398" cy="93" r="3" fill="#334155"/>
+                                <circle cx="412" cy="93" r="3" fill="#334155"/>
+                                <path d="M401 100Q405 105 409 100" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Roket Kecil -->
+                            <g transform="translate(200, 45) rotate(25)">
+                                <path d="M15 0C15 0 30 15 30 35H0C0 15 15 0 15 0Z" fill="#F43F5E"/>
+                                <circle cx="15" cy="20" r="5" fill="#E0F2FE"/>
+                                <path d="M5 35L0 45H10L5 35ZM25 35L20 45H30L25 35Z" fill="#F59E0B"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Tombol Mulai & Panduan Guru -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4">
+                        <button onclick="startApp()" class="btn-kid bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-title text-2xl sm:text-3xl font-bold px-10 py-4 rounded-full flex items-center gap-3 shadow-xl border-4 border-white">
+                            <i class="fas fa-rocket"></i>
+                            <span>MULAI PETUALANGAN</span>
+                        </button>
+                        <button onclick="toggleTeacherModal(true)" class="btn-kid bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold px-6 py-3 rounded-full text-base border-2 border-sky-300 flex items-center gap-2">
+                            <i class="fas fa-book-open"></i>
+                            <span>Petunjuk Guru</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 2. MENU UTAMA                                             -->
+            <!-- ========================================================= -->
+            <section id="page-menu" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-sky-300">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl sm:text-4xl font-bold text-sky-800 mb-2">Peta Petualangan Belajar 🗺️</h2>
+                        <p class="text-slate-600 text-sm sm:text-lg font-semibold">Pilih tujuan petualanganmu hari ini dengan menekan salah satu kartu di bawah!</p>
+                    </div>
+
+                    <!-- Grid 8 Menu Utama -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- 1. Tujuan Pembelajaran -->
+                        <button onclick="goToPage('page-tujuan')" class="btn-kid bg-purple-100 hover:bg-purple-200 border-4 border-purple-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-purple-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Langkah 1</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-purple-950">Tujuan Belajar</h3>
+                                <p class="text-xs sm:text-sm text-purple-800 mt-1">Apa yang akan kita pelajari hari ini?</p>
+                            </div>
+                        </button>
+
+                        <!-- 2. Materi Bumi -->
+                        <button onclick="goToPage('page-bumi')" class="btn-kid bg-sky-100 hover:bg-sky-200 border-4 border-sky-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-sky-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-globe-asia"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Materi 1</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-sky-950">Mengenal Bumi</h3>
+                                <p class="text-xs sm:text-sm text-sky-800 mt-1">Bentuk Bumi, tempat tinggal & siang malam.</p>
+                            </div>
+                        </button>
+
+                        <!-- 3. Materi Matahari -->
+                        <button onclick="goToPage('page-matahari')" class="btn-kid bg-amber-100 hover:bg-amber-200 border-4 border-amber-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-amber-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Materi 2</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-amber-950">Mengenal Matahari</h3>
+                                <p class="text-xs sm:text-sm text-amber-800 mt-1">Sumber cahaya, panas & manfaatnya.</p>
+                            </div>
+                        </button>
+
+                        <!-- 4. Materi Bulan -->
+                        <button onclick="goToPage('page-bulan')" class="btn-kid bg-slate-100 hover:bg-slate-200 border-4 border-slate-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-slate-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Materi 3</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900">Mengenal Bulan</h3>
+                                <p class="text-xs sm:text-sm text-slate-700 mt-1">Satelit alami Bumi & bentuk-bentuk Bulan.</p>
+                            </div>
+                        </button>
+
+                        <!-- 5. Hubungan Ketiganya -->
+                        <button onclick="goToPage('page-hubungan')" class="btn-kid bg-emerald-100 hover:bg-emerald-200 border-4 border-emerald-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Materi 4</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-emerald-950">Hubungan Ketiganya</h3>
+                                <p class="text-xs sm:text-sm text-emerald-800 mt-1">Gerakan Bumi mengelilingi Matahari & Bulan.</p>
+                            </div>
+                        </button>
+
+                        <!-- 6. Animasi Pembelajaran -->
+                        <button onclick="goToPage('page-animasi')" class="btn-kid bg-rose-100 hover:bg-rose-200 border-4 border-rose-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-rose-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Eksplorasi</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-rose-950">Animasi Interaktif</h3>
+                                <p class="text-xs sm:text-sm text-rose-800 mt-1">Simulasi gerak tata surya yang seru!</p>
+                            </div>
+                        </button>
+
+                        <!-- 7. Permainan Edukatif -->
+                        <button onclick="goToPage('page-game')" class="btn-kid bg-orange-100 hover:bg-orange-200 border-4 border-orange-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-orange-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Ayo Bermain</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-orange-950">Permainan Edukatif</h3>
+                                <p class="text-xs sm:text-sm text-orange-800 mt-1">3 tantangan seru menguji ketangkasanmu.</p>
+                            </div>
+                        </button>
+
+                        <!-- 8. Kuis Evaluasi -->
+                        <button onclick="goToPage('page-kuis')" class="btn-kid bg-indigo-100 hover:bg-indigo-200 border-4 border-indigo-400 rounded-3xl p-4 text-left flex flex-col justify-between transition group">
+                            <div class="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Uji Kemampuan</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-indigo-950">Kuis Evaluasi</h3>
+                                <p class="text-xs sm:text-sm text-indigo-800 mt-1">10 soal pilihan ganda & raih sertifikat bintang!</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 3. TUJUAN PEMBELAJARAN                                    -->
+            <!-- ========================================================= -->
+            <section id="page-tujuan" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-purple-400">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-purple-500 text-white rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-purple-900">Tujuan Pembelajaran</h2>
+                            <p class="text-purple-700 text-sm sm:text-base font-semibold">Setelah menyelesaikan petualangan ini, kamu diharapkan mampu:</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex items-start gap-4">
+                            <span class="bg-sky-500 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">1</span>
+                            <p class="text-slate-700 font-semibold text-base sm:text-lg">Mengenal bentuk Bumi sebagai tempat tinggal manusia serta memahami terjadinya siang dan malam.</p>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-4">
+                            <span class="bg-amber-500 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">2</span>
+                            <p class="text-slate-700 font-semibold text-base sm:text-lg">Menjelaskan Matahari sebagai sumber cahaya dan panas utama serta manfaatnya bagi kehidupan.</p>
+                        </div>
+                        <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-4 flex items-start gap-4">
+                            <span class="bg-slate-600 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">3</span>
+                            <p class="text-slate-700 font-semibold text-base sm:text-lg">Mengenal Bulan sebagai satelit alami Bumi dan mengamati perubahan penampakan bentuk Bulan.</p>
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-4">
+                            <span class="bg-emerald-500 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">4</span>
+                            <p class="text-slate-700 font-semibold text-base sm:text-lg">Memahami hubungan serta gerakan sederhana antara Bumi, Matahari, dan Bulan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Bawah -->
+                    <div class="flex justify-between items-center pt-4 border-t-2 border-slate-100">
+                        <button onclick="goToPage('page-menu')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button onclick="goToPage('page-bumi')" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            Mulai Materi Bumi <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 4. MATERI BUMI                                            -->
+            <!-- ========================================================= -->
+            <section id="page-bumi" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-sky-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-sky-500 text-white rounded-2xl flex items-center justify-center text-2xl">
+                                <i class="fas fa-globe-asia"></i>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-sky-900">Materi 1: Mengenal Bumi 🌍</h2>
+                        </div>
+                        <!-- Tab Sub-Materi Bumi -->
+                        <div class="flex gap-2">
+                            <button onclick="switchSubTab('bumi', 1)" id="tab-bumi-1" class="px-3 py-1.5 rounded-xl font-bold text-sm bg-sky-500 text-white">1. Bentuk & Rumah Kita</button>
+                            <button onclick="switchSubTab('bumi', 2)" id="tab-bumi-2" class="px-3 py-1.5 rounded-xl font-bold text-sm bg-sky-100 text-sky-800">2. Siang & Malam</button>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Materi Bumi 1: Bentuk & Tempat Tinggal -->
+                    <div id="content-bumi-1" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center mb-6">
+                        <div class="bg-sky-50 rounded-3xl p-6 border-2 border-sky-200 flex flex-col items-center text-center">
+                            <!-- Ilustrasi Bumi Kartun -->
+                            <svg class="w-48 h-48 animate-float" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="80" fill="#38BDF8"/>
+                                <path d="M55 65C70 45 95 50 100 70C105 90 75 105 60 95C45 85 45 78 55 65Z" fill="#4ADE80"/>
+                                <path d="M115 95C135 85 160 100 155 125C150 150 115 155 105 135C95 115 100 102 115 95Z" fill="#4ADE80"/>
+                                <path d="M60 130C75 120 90 135 85 150C80 162 55 158 52 145Z" fill="#4ADE80"/>
+                                <!-- Awan -->
+                                <rect x="40" y="55" width="45" height="14" rx="7" fill="white" opacity="0.85"/>
+                                <rect x="115" y="135" width="50" height="14" rx="7" fill="white" opacity="0.85"/>
+                                <!-- Wajah Ramah -->
+                                <circle cx="80" cy="92" r="6" fill="#0F172A"/>
+                                <circle cx="120" cy="92" r="6" fill="#0F172A"/>
+                                <path d="M88 110Q100 124 112 110" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="mt-2 bg-white px-4 py-1 rounded-full text-sky-700 font-bold text-sm shadow">Bentuk Bumi bulat seperti bola!</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-2xl border-l-8 border-blue-500">
+                                <h3 class="font-bold text-lg text-blue-900 mb-1">🔵 Seperti Apa Bentuk Bumi?</h3>
+                                <p class="text-slate-700 leading-relaxed">Bumi berbentuk <strong>bulat seperti bola</strong>. Permukaan Bumi terdiri dari <strong>daratan</strong> (hijau/cokelat) dan <strong>lautan</strong> (biru) yang sangat luas.</p>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded-2xl border-l-8 border-emerald-500">
+                                <h3 class="font-bold text-lg text-emerald-900 mb-1">🏡 Rumah Bagi Semua Makhluk Hidup</h3>
+                                <p class="text-slate-700 leading-relaxed">Bumi adalah satu-satunya planet yang diketahui memiliki air cair dan udara (oksigen), sehingga menjadi tempat tinggal bagi <strong>manusia, hewan, dan tumbuhan</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Materi Bumi 2: Simulasi Siang & Malam Interaktif -->
+                    <div id="content-bumi-2" class="hidden mb-6">
+                        <div class="bg-slate-900 text-white rounded-3xl p-6 border-4 border-sky-400">
+                            <div class="text-center mb-4">
+                                <h3 class="text-xl sm:text-2xl font-bold text-amber-300">Eksperimen Siang dan Malam ☀️🌙</h3>
+                                <p class="text-sky-200 text-sm sm:text-base">Tekan tombol di bawah untuk memutar Bumi dan lihat bagian mana yang mengalami siang dan malam!</p>
+                            </div>
+
+                            <div class="flex flex-col md:flex-row items-center justify-around gap-6 my-4">
+                                <!-- Matahari -->
+                                <div class="text-center">
+                                    <div class="w-24 h-24 bg-amber-400 rounded-full flex items-center justify-center text-4xl shadow-[0_0_40px_#facc15] mx-auto">
+                                        ☀️
+                                    </div>
+                                    <p class="font-bold text-amber-300 mt-2">Matahari</p>
+                                </div>
+
+                                <!-- Sinar Cahaya -->
+                                <div class="hidden md:flex flex-col gap-2 text-amber-300 text-2xl animate-pulse">
+                                    <span>➔ ➔ ➔</span>
+                                    <span class="text-xs text-center text-amber-200">Cahaya Matahari</span>
+                                    <span>➔ ➔ ➔</span>
+                                </div>
+
+                                <!-- Bumi yang bisa diputar -->
+                                <div class="relative flex flex-col items-center">
+                                    <div id="earth-day-night" class="w-40 h-40 rounded-full relative overflow-hidden border-4 border-white shadow-xl transition-transform duration-700" style="background: linear-gradient(90deg, #38bdf8 50%, #1e293b 50%);">
+                                        <!-- Karakter Indonesia (A) dan Amerika (B) -->
+                                        <div id="pin-indonesia" class="absolute top-1/2 left-4 -translate-y-1/2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">
+                                            🇮🇩 Kita
+                                        </div>
+                                        <div id="pin-other" class="absolute top-1/2 right-4 -translate-y-1/2 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">
+                                            🌎 Sisi Lain
+                                        </div>
+                                    </div>
+                                    <p id="day-night-status" class="mt-3 font-bold text-lg text-amber-300 bg-slate-800 px-4 py-1 rounded-full">
+                                        Tempat Kita menghadap Matahari = SIANG ☀️
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <button onclick="toggleDayNight()" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-2xl text-base">
+                                    <i class="fas fa-sync-alt mr-2"></i> Putar Bumi (Rotasi)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Bawah -->
+                    <div class="flex justify-between items-center pt-4 border-t-2 border-slate-100">
+                        <button onclick="goToPage('page-tujuan')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button onclick="goToPage('page-matahari')" class="btn-kid bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            Materi Matahari <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 5. MATERI MATAHARI                                        -->
+            <!-- ========================================================= -->
+            <section id="page-matahari" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-400">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-amber-500 text-white rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-amber-900">Materi 2: Mengenal Matahari ☀️</h2>
+                            <p class="text-amber-700 text-sm sm:text-base font-semibold">Bintang raksasa yang memberi kehidupan bagi Bumi!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center mb-6">
+                        <!-- Ilustrasi Matahari -->
+                        <div class="bg-amber-50 rounded-3xl p-6 border-2 border-amber-200 flex flex-col items-center text-center">
+                            <svg class="w-40 h-40 animate-spin-slow" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="60" fill="#FACC15"/>
+                                <path d="M100 15V35M100 165V185M15 100H35M165 100H185M40 40L54 54M146 146L160 160M160 40L146 54M54 146L40 160" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+                            </svg>
+                            <p class="mt-3 font-bold text-amber-900 text-sm">Matahari adalah bola gas pijar yang sangat panas dan terang.</p>
+                        </div>
+
+                        <!-- Manfaat Matahari (Interaktif Klik Kartu) -->
+                        <div class="md:col-span-2 space-y-3">
+                            <h3 class="font-bold text-lg text-slate-800">Klik kartu di bawah untuk melihat manfaat Matahari:</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button onclick="showSunBenefit(0)" class="btn-kid bg-yellow-100 hover:bg-yellow-200 border-2 border-yellow-400 p-3 rounded-2xl text-center">
+                                    <div class="text-3xl mb-1">💡</div>
+                                    <div class="font-bold text-xs sm:text-sm text-yellow-900">Menerangi Bumi</div>
+                                </button>
+                                <button onclick="showSunBenefit(1)" class="btn-kid bg-green-100 hover:bg-green-200 border-2 border-green-400 p-3 rounded-2xl text-center">
+                                    <div class="text-3xl mb-1">🌱</div>
+                                    <div class="font-bold text-xs sm:text-sm text-green-900">Fotosintesis</div>
+                                </button>
+                                <button onclick="showSunBenefit(2)" class="btn-kid bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 p-3 rounded-2xl text-center">
+                                    <div class="text-3xl mb-1">👕</div>
+                                    <div class="font-bold text-xs sm:text-sm text-sky-900">Mengeringkan</div>
+                                </button>
+                                <button onclick="showSunBenefit(3)" class="btn-kid bg-orange-100 hover:bg-orange-200 border-2 border-orange-400 p-3 rounded-2xl text-center">
+                                    <div class="text-3xl mb-1">🦴</div>
+                                    <div class="font-bold text-xs sm:text-sm text-orange-900">Vitamin D</div>
+                                </button>
+                            </div>
+
+                            <!-- Kotak Penjelasan Manfaat -->
+                            <div id="sun-benefit-box" class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-4 mt-3">
+                                <h4 id="sun-benefit-title" class="font-bold text-amber-950 text-lg">💡 Sumber Cahaya Utama</h4>
+                                <p id="sun-benefit-desc" class="text-slate-700 text-sm sm:text-base mt-1">Cahaya Matahari membuat Bumi menjadi terang pada siang hari sehingga kita dapat melihat lingkungan sekitar dan beraktivitas dengan mudah.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Bawah -->
+                    <div class="flex justify-between items-center pt-4 border-t-2 border-slate-100">
+                        <button onclick="goToPage('page-bumi')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button onclick="goToPage('page-bulan')" class="btn-kid bg-slate-700 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            Materi Bulan <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 6. MATERI BULAN                                           -->
+            <!-- ========================================================= -->
+            <section id="page-bulan" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-slate-400">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-slate-700 text-white rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Materi 3: Mengenal Bulan 🌙</h2>
+                            <p class="text-slate-600 text-sm sm:text-base font-semibold">Satelit alami yang setia menemani Bumi di malam hari!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Info Bulan -->
+                        <div class="space-y-4">
+                            <div class="bg-slate-100 p-4 rounded-2xl border-l-8 border-slate-600">
+                                <h3 class="font-bold text-lg text-slate-900 mb-1">🛰️ Satelit Alami Bumi</h3>
+                                <p class="text-slate-700">Bulan adalah <strong>satelit alami Bumi</strong> karena Bulan selalu bergerak mengelilingi Bumi. Ukuran Bulan lebih kecil daripada Bumi.</p>
+                            </div>
+                            <div class="bg-indigo-50 p-4 rounded-2xl border-l-8 border-indigo-500">
+                                <h3 class="font-bold text-lg text-indigo-900 mb-1">✨ Dari Mana Cahaya Bulan Berasal?</h3>
+                                <p class="text-slate-700">Bulan <strong>tidak memiliki cahaya sendiri</strong>. Bulan tampak bersinar di malam hari karena memantulkan cahaya dari Matahari!</p>
+                            </div>
+                        </div>
+
+                        <!-- Eksplorasi Fase Bulan Sederhana -->
+                        <div class="bg-slate-900 text-white rounded-3xl p-5 border-4 border-indigo-400 text-center">
+                            <h3 class="font-bold text-lg text-amber-300 mb-2">Perubahan Penampakan Bulan</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mb-4">Tekan tombol di bawah untuk melihat bentuk-bentuk Bulan dari Bumi:</p>
+
+                            <div class="my-4 flex flex-col items-center">
+                                <div id="moon-visual" class="text-7xl mb-2 transition-transform duration-300">🌕</div>
+                                <h4 id="moon-phase-name" class="text-xl font-bold text-amber-300">Bulan Purnama</h4>
+                                <p id="moon-phase-desc" class="text-xs sm:text-sm text-slate-200 mt-1 max-w-xs">Bulan tampak bulat penuh dan sangat terang di langit malam.</p>
+                            </div>
+
+                            <div class="flex flex-wrap justify-center gap-2 mt-4">
+                                <button onclick="setMoonPhase(0)" class="btn-kid bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold">🌑 Bulan Baru</button>
+                                <button onclick="setMoonPhase(1)" class="btn-kid bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold">🌒 Bulan Sabit</button>
+                                <button onclick="setMoonPhase(2)" class="btn-kid bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold">🌓 Bulan Separuh</button>
+                                <button onclick="setMoonPhase(3)" class="btn-kid bg-amber-500 text-slate-900 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold">🌕 Purnama</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Bawah -->
+                    <div class="flex justify-between items-center pt-4 border-t-2 border-slate-100">
+                        <button onclick="goToPage('page-matahari')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button onclick="goToPage('page-hubungan')" class="btn-kid bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            Hubungan Ketiganya <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 7. HUBUNGAN BUMI, MATAHARI, DAN BULAN                     -->
+            <!-- ========================================================= -->
+            <section id="page-hubungan" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-emerald-400">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-900">Materi 4: Hubungan Bumi, Matahari & Bulan</h2>
+                            <p class="text-emerald-700 text-sm sm:text-base font-semibold">Bagaimana ketiganya bergerak bersama di angkasa?</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <!-- Kartu 1 -->
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 text-center">
+                            <div class="text-5xl mb-3">☀️</div>
+                            <h3 class="font-bold text-lg text-amber-900 mb-2">1. Matahari Pusatnya</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">Matahari berada di pusat tata surya. Gaya tarik Matahari membuat Bumi tetap berada di jalurnya (orbit).</p>
+                        </div>
+
+                        <!-- Kartu 2 -->
+                        <div class="bg-sky-50 border-2 border-sky-300 rounded-3xl p-5 text-center">
+                            <div class="text-5xl mb-3">🌍🔄</div>
+                            <h3 class="font-bold text-lg text-sky-900 mb-2">2. Dua Gerakan Bumi</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">Bumi <strong>berputar pada porosnya</strong> (menyebabkan siang & malam) sekaligus <strong>bergerak mengelilingi Matahari</strong> (1 tahun).</p>
+                        </div>
+
+                        <!-- Kartu 3 -->
+                        <div class="bg-slate-100 border-2 border-slate-300 rounded-3xl p-5 text-center">
+                            <div class="text-5xl mb-3">🌙🔄🌍</div>
+                            <h3 class="font-bold text-lg text-slate-900 mb-2">3. Gerakan Bulan</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">Bulan bergerak <strong>mengelilingi Bumi</strong>. Saat Bumi mengelilingi Matahari, Bulan pun ikut bersama Bumi!</p>
+                        </div>
+                    </div>
+
+                    <!-- Rangkuman Mudah -->
+                    <div class="bg-emerald-100 border-2 border-emerald-400 rounded-2xl p-4 text-center mb-6">
+                        <p class="font-bold text-emerald-950 text-base sm:text-lg">
+                            💡 Ingat Rumus Mudah: <span class="bg-white px-3 py-1 rounded-xl text-emerald-700 inline-block mt-1 sm:mt-0">Bulan mengelilingi Bumi ➔ Bumi mengelilingi Matahari!</span>
+                        </p>
+                    </div>
+
+                    <!-- Navigasi Bawah -->
+                    <div class="flex justify-between items-center pt-4 border-t-2 border-slate-100">
+                        <button onclick="goToPage('page-bulan')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button onclick="goToPage('page-animasi')" class="btn-kid bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            Lihat Animasi <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 8. ANIMASI PEMBELAJARAN INTERAKTIF                        -->
+            <!-- ========================================================= -->
+            <section id="page-animasi" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-rose-400">
+                    <div class="text-center mb-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-rose-900">Simulasi Gerak Tata Surya 🚀</h2>
+                        <p class="text-slate-600 text-sm sm:text-base font-semibold">Amati bagaimana Bumi mengelilingi Matahari dan Bulan mengelilingi Bumi!</p>
+                    </div>
+
+                    <!-- Kanvas Animasi Tata Surya -->
+                    <div class="bg-slate-950 rounded-3xl p-4 sm:p-6 border-4 border-sky-400 relative overflow-hidden">
+                        <div class="orbit-container flex items-center justify-center">
+                            <!-- Matahari di Tengah -->
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 bg-amber-400 rounded-full flex flex-col items-center justify-center shadow-[0_0_50px_#facc15] z-10">
+                                <span class="text-3xl sm:text-4xl">☀️</span>
+                                <span class="text-[10px] font-extrabold text-amber-950">MATAHARI</span>
+                            </div>
+
+                            <!-- Garis Orbit Bumi -->
+                            <div class="earth-orbit-ring"></div>
+
+                            <!-- Sistem Bumi & Bulan -->
+                            <div id="anim-earth-system" class="earth-system flex items-center justify-center">
+                                <!-- Bumi -->
+                                <div class="w-10 h-10 bg-sky-400 rounded-full flex items-center justify-center text-xl shadow-lg border-2 border-white z-10" title="Bumi">
+                                    🌍
+                                </div>
+                                <!-- Orbit Bulan -->
+                                <div id="anim-moon-system" class="moon-orbit-ring flex items-center justify-center">
+                                    <div class="w-5 h-5 bg-slate-200 rounded-full flex items-center justify-center text-xs shadow" title="Bulan">
+                                        🌕
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Animasi -->
+                        <div class="flex flex-wrap justify-center gap-3 mt-4">
+                            <button id="btn-toggle-anim" onclick="toggleOrbitAnim()" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-2.5 rounded-2xl flex items-center gap-2">
+                                <i id="anim-icon" class="fas fa-pause"></i> <span id="anim-btn-text">Jeda Gerakan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Bawah -->
+                    <div class="flex justify-between items-center pt-5 mt-4 border-t-2 border-slate-100">
+                        <button onclick="goToPage('page-hubungan')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button onclick="goToPage('page-game')" class="btn-kid bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            Mainkan Game Edukatif <i class="fas fa-gamepad"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 9. PERMAINAN EDUKATIF (3 MINI GAMES)                      -->
+            <!-- ========================================================= -->
+            <section id="page-game" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-orange-400">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-orange-900">Arena Permainan Edukatif 🎮</h2>
+                        <p class="text-slate-600 text-sm sm:text-base font-semibold">Pilih salah satu permainan seru di bawah ini untuk menguji pemahamanmu!</p>
+                    </div>
+
+                    <!-- Tab Pilihan 3 Game -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                        <button onclick="selectGame(1)" id="btn-game-1" class="btn-kid bg-orange-500 text-white font-bold py-3 px-4 rounded-2xl text-sm sm:text-base">
+                            1️⃣ Cocokkan Gambar
+                        </button>
+                        <button onclick="selectGame(2)" id="btn-game-2" class="btn-kid bg-orange-100 text-orange-900 font-bold py-3 px-4 rounded-2xl text-sm sm:text-base">
+                            2️⃣ Kelompokkan Benda
+                        </button>
+                        <button onclick="selectGame(3)" id="btn-game-3" class="btn-kid bg-orange-100 text-orange-900 font-bold py-3 px-4 rounded-2xl text-sm sm:text-base">
+                            3️⃣ Tebak Cepat
+                        </button>
+                    </div>
+
+                    <!-- GAME 1: MENCOCOKKAN GAMBAR DENGAN NAMA (Tap to Match - Ramah Layar Sentuh) -->
+                    <div id="game-area-1" class="bg-orange-50 rounded-3xl p-5 border-2 border-orange-200">
+                        <h3 class="font-bold text-lg text-orange-950 text-center mb-1">Cocokkan Gambar dengan Nama yang Tepat!</h3>
+                        <p class="text-center text-xs sm:text-sm text-orange-800 mb-4">Ketuk gambar di sebelah kiri, lalu ketuk namanya di sebelah kanan.</p>
+
+                        <div class="grid grid-cols-2 gap-4 max-w-xl mx-auto" id="match-game-container">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+                        <div id="game1-feedback" class="text-center font-bold mt-4 text-emerald-700 min-h-[28px]"></div>
+                        <div class="text-center mt-2">
+                            <button onclick="initGame1()" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-4 py-2 rounded-xl">
+                                <i class="fas fa-redo mr-1"></i> Ulangi Permainan 1
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- GAME 2: MENGELOMPOKKAN BENDA LANGIT -->
+                    <div id="game-area-2" class="hidden bg-sky-50 rounded-3xl p-5 border-2 border-sky-200 text-center">
+                        <h3 class="font-bold text-lg text-sky-950 mb-1">Kelompokkan Benda Langit & Benda di Bumi!</h3>
+                        <p class="text-xs sm:text-sm text-sky-800 mb-4">Benda di bawah ini termasuk <strong>Benda Langit</strong> atau <strong>Benda di Bumi</strong>?</p>
+
+                        <div id="sort-card" class="bg-white border-4 border-sky-300 rounded-3xl p-6 max-w-xs mx-auto shadow-md mb-5">
+                            <div id="sort-emoji" class="text-6xl mb-2">☀️</div>
+                            <div id="sort-name" class="text-xl font-bold text-slate-800">Matahari</div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button onclick="answerSortGame('langit')" class="btn-kid bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-2xl text-base">
+                                ✨ Benda Langit
+                            </button>
+                            <button onclick="answerSortGame('bumi')" class="btn-kid bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl text-base">
+                                🌍 Benda di Bumi
+                            </button>
+                        </div>
+                        <p id="game2-feedback" class="font-bold mt-4 min-h-[28px]"></p>
+                        <p class="text-xs text-slate-500 mt-1">Skor Kelompokkan: <span id="game2-score" class="font-bold">0</span></p>
+                    </div>
+
+                    <!-- GAME 3: MENJAWAB PERTANYAAN SEDERHANA -->
+                    <div id="game-area-3" class="hidden bg-emerald-50 rounded-3xl p-5 border-2 border-emerald-200 text-center">
+                        <h3 class="font-bold text-lg text-emerald-950 mb-2">Tebak Cepat Penjelajah!</h3>
+                        <div class="bg-white rounded-2xl p-5 border-2 border-emerald-300 max-w-xl mx-auto mb-4">
+                            <p id="quick-question" class="text-base sm:text-lg font-bold text-slate-800">Pertanyaan muncul di sini...</p>
+                        </div>
+                        <div id="quick-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+                            <!-- Opsi tombol -->
+                        </div>
+                        <p id="game3-feedback" class="font-bold mt-4 min-h-[28px]"></p>
+                    </div>
+
+                    <!-- Navigasi Bawah -->
+                    <div class="flex justify-between items-center pt-5 mt-6 border-t-2 border-slate-100">
+                        <button onclick="goToPage('page-animasi')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button onclick="goToPage('page-kuis')" class="btn-kid bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            Lanjut Kuis Evaluasi <i class="fas fa-trophy"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 10. KUIS EVALUASI (10 SOAL PILIHAN GANDA)                 -->
+            <!-- ========================================================= -->
+            <section id="page-kuis" class="page-section">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-indigo-500">
+                    <!-- Area Pengerjaan Kuis -->
+                    <div id="quiz-active-box">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-indigo-100">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-indigo-600 text-white font-bold px-3 py-1 rounded-xl text-sm">
+                                    Soal <span id="quiz-number">1</span> dari 10
+                                </span>
+                            </div>
+                            <div class="bg-amber-100 text-amber-900 font-bold px-4 py-1 rounded-xl text-sm border border-amber-300">
+                                Skor Sementara: <span id="quiz-live-score">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-200 h-3 rounded-full mb-6 overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 10%;"></div>
+                        </div>
+
+                        <!-- Pertanyaan -->
+                        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 mb-5">
+                            <h3 id="quiz-question-text" class="text-lg sm:text-2xl font-bold text-indigo-950 leading-snug">
+                                Memuat pertanyaan...
+                            </h3>
+                        </div>
+
+                        <!-- 4 Pilihan Jawaban -->
+                        <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+
+                        <!-- Umpan Balik Langsung Benar / Salah -->
+                        <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 mb-4 font-bold text-center text-base">
+                        </div>
+
+                        <!-- Tombol Soal Berikutnya -->
+                        <div class="text-right">
+                            <button id="btn-quiz-next" onclick="nextQuizQuestion()" class="hidden btn-kid bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-2xl inline-flex items-center gap-2">
+                                Soal Berikutnya <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Area Hasil Akhir Kuis -->
+                    <div id="quiz-result-box" class="hidden text-center py-4">
+                        <div class="text-6xl mb-3" id="result-trophy">🏆</div>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-indigo-950 mb-2">Hasil Kuis Evaluasi</h2>
+                        <p class="text-slate-600 font-semibold mb-4">Hebat! Kamu telah menyelesaikan seluruh soal evaluasi.</p>
+
+                        <div class="bg-gradient-to-br from-indigo-500 to-sky-500 text-white rounded-3xl p-6 max-w-sm mx-auto shadow-xl mb-6">
+                            <p class="text-sm uppercase tracking-wider font-bold opacity-90">Nilai Akhir Kamu</p>
+                            <div id="final-score-display" class="text-6xl font-title font-bold my-2">100</div>
+                            <p id="final-correct-count" class="text-sm font-semibold bg-white/20 rounded-full py-1 px-4 inline-block">Benar 10 dari 10 soal</p>
+                        </div>
+
+                        <p id="final-feedback-message" class="text-lg font-bold text-emerald-700 max-w-lg mx-auto mb-6">
+                            Luar biasa! Kamu sudah sangat memahami materi Bumi, Matahari, dan Bulan!
+                        </p>
+
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="resetQuiz()" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                                <i class="fas fa-redo"></i> Ulangi Kuis
+                            </button>
+                            <button onclick="goToPage('page-penutup')" class="btn-kid bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                                Halaman Penutup <i class="fas fa-flag-checkered"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 11. HALAMAN PENUTUP                                       -->
+            <!-- ========================================================= -->
+            <section id="page-penutup" class="page-section text-center">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl border-8 border-emerald-400">
+                    <div class="text-7xl mb-4 animate-float">🌟🚀🌍</div>
+                    <h2 class="text-3xl sm:text-5xl font-bold text-emerald-800 mb-3">Selamat, Penjelajah Hebat!</h2>
+                    <p class="text-slate-700 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-6 font-semibold">
+                        Kamu telah menyelesaikan petualangan mengenal <strong>Bumi, Matahari, dan Bulan</strong>. Mari kita selalu menjaga kebersihan dan kelestarian Bumi sebagai rumah kita bersama!
+                    </p>
+
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 max-w-xl mx-auto mb-8">
+                        <p class="text-amber-900 font-bold italic">
+                            "Teruslah bertanya, mengamati alam sekitar, dan semangat belajar setiap hari!"
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="goToPage('page-menu')" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-4 rounded-2xl text-lg flex items-center gap-2">
+                            <i class="fas fa-home"></i> Kembali ke Menu Utama
+                        </button>
+                        <button onclick="restartAllLearning()" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-4 rounded-2xl text-lg flex items-center gap-2">
+                            <i class="fas fa-redo"></i> Ulangi Pembelajaran dari Awal
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER SINGKAT -->
+    <footer class="text-center text-white/80 text-xs py-3 px-4">
+        Media Pembelajaran Interaktif IPS SD Fase B • Tema: Mengenal Bumi, Matahari, dan Bulan
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL PETUNJUK PENGGUNAAN UNTUK GURU                      -->
+    <!-- ========================================================= -->
+    <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-4 border-emerald-500 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3 mb-4">
+                <h3 class="text-xl sm:text-2xl font-bold text-emerald-900 flex items-center gap-2">
+                    <i class="fas fa-chalkboard-teacher text-emerald-600"></i> Petunjuk Penggunaan Bagi Guru
+                </h3>
+                <button onclick="toggleTeacherModal(false)" class="w-9 h-9 bg-slate-200 hover:bg-slate-300 rounded-full font-bold text-slate-700">✕</button>
+            </div>
+
+            <div class="space-y-4 text-slate-700 text-sm sm:text-base">
+                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                    <h4 class="font-bold text-emerald-900">1. Identitas Media</h4>
+                    <p>Mata Pelajaran: IPAS / IPS SD Fase B (Kelas 3–4). Topik: Mengenal Bumi, Matahari, dan Bulan.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">2. Cara Penggunaan di Kelas</h4>
+                    <ul class="list-disc pl-5 space-y-1 mt-1">
+                        <li><strong>Mode Klasikal (Proyektor/Layar Besar):</strong> Guru menampilkan media di depan kelas, mengajak siswa mengamati ilustrasi serta mencoba simulasi siang-malam dan orbit tata surya secara bergantian.</li>
+                        <li><strong>Mode Mandiri / Kelompok (HP/Tablet/Chromebook):</strong> Siswa membuka file HTML ini melalui browser Google Chrome tanpa perlu koneksi internet maupun instalasi aplikasi.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">3. Alur Pembelajaran yang Disarankan</h4>
+                    <ol class="list-decimal pl-5 space-y-1 mt-1">
+                        <li>Klik <strong>Mulai Petualangan</strong> dan sampaikan <strong>Tujuan Belajar</strong>.</li>
+                        <li>Eksplorasi materi secara berurutan: <em>Bumi ➔ Matahari ➔ Bulan ➔ Hubungan Ketiganya ➔ Animasi Interaktif</em>.</li>
+                        <li>Ajak siswa berlatih melalui 3 jenis <strong>Permainan Edukatif</strong>.</li>
+                        <li>Lakukan asesmen formatif menggunakan menu <strong>Kuis Evaluasi (10 Soal)</strong> dan catat skor otomatis yang muncul di layar akhir.</li>
+                    </ol>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
+                    <h4 class="font-bold text-amber-900">4. Kontrol Navigasi & Audio</h4>
+                    <p>Gunakan tombol ikon speaker di pojok kanan atas untuk mengaktifkan atau mematikan efek suara interaktif sesuai kebutuhan kondisi kelas.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 text-right">
+                <button onclick="toggleTeacherModal(false)" class="btn-kid bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-2.5 rounded-2xl">
+                    Mengerti & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LOGIKA JAVASCRIPT INTERAKTIF                              -->
+    <!-- ========================================================= -->
+    <script>
+        // --- 1. SISTEM AUDIO (TONE.JS) ---
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "16n");
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n");
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["F3", "E3"], "8n");
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "4n");
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir audio sebelum interaksi
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const btn = document.getElementById('btn-sound');
+            if (soundEnabled) {
+                icon.className = 'fas fa-volume-up';
+                btn.classList.replace('bg-slate-300', 'bg-amber-400');
+                playSound('click');
+            } else {
+                icon.className = 'fas fa-volume-mute';
+                btn.classList.replace('bg-amber-400', 'bg-slate-300');
+            }
+        }
+
+        // --- 2. NAVIGASI HALAMAN ---
+        const pageTitles = {
+            'page-cover': 'Selamat Datang',
+            'page-menu': 'Menu Utama',
+            'page-tujuan': 'Tujuan Pembelajaran',
+            'page-bumi': 'Materi 1: Bumi',
+            'page-matahari': 'Materi 2: Matahari',
+            'page-bulan': 'Materi 3: Bulan',
+            'page-hubungan': 'Materi 4: Hubungan Ketiganya',
+            'page-animasi': 'Simulasi Tata Surya',
+            'page-game': 'Permainan Edukatif',
+            'page-kuis': 'Kuis Evaluasi',
+            'page-penutup': 'Penutup Petualangan'
+        };
+
+        function startApp() {
+            playSound('win');
+            goToPage('page-menu');
+        }
+
+        function goToPage(pageId) {
+            playSound('click');
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Tampilkan halaman tujuan
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+
+            // Atur visibilitas navbar atas
+            const navbar = document.getElementById('top-navbar');
+            if (pageId === 'page-cover') {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+                document.getElementById('header-title').textContent = pageTitles[pageId] || 'Belajar IPS';
+            }
+
+            // Inisialisasi khusus jika masuk ke halaman tertentu
+            if (pageId === 'page-game') {
+                initGame1();
+                loadSortGame();
+                loadQuickGame();
+            } else if (pageId === 'page-kuis') {
+                resetQuiz();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleTeacherModal(show) {
+            playSound('click');
+            const modal = document.getElementById('teacher-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function restartAllLearning() {
+            resetQuiz();
+            goToPage('page-cover');
+        }
+
+        // --- 3. INTERAKSI MATERI BUMI (SUB-TAB & SIANG MALAM) ---
+        function switchSubTab(topic, num) {
+            playSound('click');
+            if (topic === 'bumi') {
+                document.getElementById('content-bumi-1').classList.toggle('hidden', num !== 1);
+                document.getElementById('content-bumi-2').classList.toggle('hidden', num !== 2);
+
+                document.getElementById('tab-bumi-1').className = num === 1
+                    ? 'px-3 py-1.5 rounded-xl font-bold text-sm bg-sky-500 text-white'
+                    : 'px-3 py-1.5 rounded-xl font-bold text-sm bg-sky-100 text-sky-800';
+                document.getElementById('tab-bumi-2').className = num === 2
+                    ? 'px-3 py-1.5 rounded-xl font-bold text-sm bg-sky-500 text-white'
+                    : 'px-3 py-1.5 rounded-xl font-bold text-sm bg-sky-100 text-sky-800';
+            }
+        }
+
+        let isDayInIndo = true;
+        function toggleDayNight() {
+            playSound('click');
+            isDayInIndo = !isDayInIndo;
+            const earth = document.getElementById('earth-day-night');
+            const status = document.getElementById('day-night-status');
+            const pinIndo = document.getElementById('pin-indonesia');
+            const pinOther = document.getElementById('pin-other');
+
+            if (isDayInIndo) {
+                earth.style.transform = 'rotate(0deg)';
+                pinIndo.style.transform = 'translateY(-50%) rotate(0deg)';
+                pinOther.style.transform = 'translateY(-50%) rotate(0deg)';
+                status.textContent = 'Tempat Kita menghadap Matahari = SIANG ☀️';
+                status.className = 'mt-3 font-bold text-lg text-amber-300 bg-slate-800 px-4 py-1 rounded-full';
+            } else {
+                earth.style.transform = 'rotate(180deg)';
+                pinIndo.style.transform = 'translateY(-50%) rotate(180deg)';
+                pinOther.style.transform = 'translateY(-50%) rotate(180deg)';
+                status.textContent = 'Tempat Kita membelakangi Matahari = MALAM 🌙';
+                status.className = 'mt-3 font-bold text-lg text-sky-300 bg-slate-800 px-4 py-1 rounded-full';
+            }
+        }
+
+        // --- 4. INTERAKSI MATERI MATAHARI ---
+        const sunBenefits = [
+            {
+                title: '💡 Sumber Cahaya Utama',
+                desc: 'Cahaya Matahari membuat Bumi menjadi terang pada siang hari sehingga kita dapat melihat lingkungan sekitar dan beraktivitas dengan mudah.'
+            },
+            {
+                title: '🌱 Membantu Tumbuhan Membuat Makanan',
+                desc: 'Tumbuhan hijau membutuhkan cahaya Matahari untuk proses fotosintesis agar tumbuh subur dan menghasilkan oksigen bagi manusia.'
+            },
+            {
+                title: '👕 Mengeringkan Benda Basah',
+                desc: 'Panas Matahari membantu menguapkan air sehingga pakaian yang dijemur, ikan asin, maupun gabah padi menjadi cepat kering.'
+            },
+            {
+                title: '🦴 Sumber Vitamin D untuk Kesehatan',
+                desc: 'Sinar Matahari pagi membantu tubuh kita membentuk Vitamin D yang sangat baik untuk pertumbuhan tulang dan gigi yang kuat.'
+            }
+        ];
+
+        function showSunBenefit(idx) {
+            playSound('click');
+            document.getElementById('sun-benefit-title').textContent = sunBenefits[idx].title;
+            document.getElementById('sun-benefit-desc').textContent = sunBenefits[idx].desc;
+        }
+
+        // --- 5. INTERAKSI MATERI BULAN ---
+        const moonPhases = [
+            { emoji: '🌑', name: 'Bulan Baru (Bulan Mati)', desc: 'Bagian Bulan yang terkena sinar Matahari membelakangi Bumi, sehingga Bulan hampir tidak terlihat.' },
+            { emoji: '🌒', name: 'Bulan Sabit', desc: 'Bulan tampak melengkung tipis seperti sabit di langit malam.' },
+            { emoji: '🌓', name: 'Bulan Separuh', desc: 'Separuh bagian Bulan tampak terang bersinar dari Bumi.' },
+            { emoji: '🌕', name: 'Bulan Purnama', desc: 'Bulan tampak bulat penuh dan sangat terang di langit malam.' }
+        ];
+
+        function setMoonPhase(idx) {
+            playSound('click');
+            const visual = document.getElementById('moon-visual');
+            visual.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                visual.textContent = moonPhases[idx].emoji;
+                document.getElementById('moon-phase-name').textContent = moonPhases[idx].name;
+                document.getElementById('moon-phase-desc').textContent = moonPhases[idx].desc;
+                visual.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // --- 6. KONTROL ANIMASI TATA SURYA ---
+        let isAnimPlaying = true;
+        function toggleOrbitAnim() {
+            playSound('click');
+            isAnimPlaying = !isAnimPlaying;
+            const earthSys = document.getElementById('anim-earth-system');
+            const moonSys = document.getElementById('anim-moon-system');
+            const btnText = document.getElementById('anim-btn-text');
+            const icon = document.getElementById('anim-icon');
+
+            if (isAnimPlaying) {
+                earthSys.classList.remove('paused-anim');
+                moonSys.classList.remove('paused-anim');
+                btnText.textContent = 'Jeda Gerakan';
+                icon.className = 'fas fa-pause';
+            } else {
+                earthSys.classList.add('paused-anim');
+                moonSys.classList.add('paused-anim');
+                btnText.textContent = 'Lanjutkan Gerakan';
+                icon.className = 'fas fa-play';
+            }
+        }
+
+        // --- 7. PERMAINAN EDUKATIF (3 MINI GAMES) ---
+        function selectGame(num) {
+            playSound('click');
+            [1, 2, 3].forEach(i => {
+                document.getElementById(`game-area-${i}`).classList.toggle('hidden', i !== num);
+                document.getElementById(`btn-game-${i}`).className = i === num
+                    ? 'btn-kid bg-orange-500 text-white font-bold py-3 px-4 rounded-2xl text-sm sm:text-base'
+                    : 'btn-kid bg-orange-100 text-orange-900 font-bold py-3 px-4 rounded-2xl text-sm sm:text-base';
+            });
+        }
+
+        // Game 1: Mencocokkan Gambar & Nama
+        const matchItems = [
+            { id: 'matahari', emoji: '☀️', label: 'Sumber Cahaya & Panas' },
+            { id: 'bumi', emoji: '🌍', label: 'Tempat Tinggal Manusia' },
+            { id: 'bulan', emoji: '🌕', label: 'Satelit Alami Bumi' },
+            { id: 'sabit', emoji: '🌒', label: 'Bulan Sabit' }
+        ];
+        let selectedEmojiId = null;
+        let matchedCount = 0;
+
+        function initGame1() {
+            selectedEmojiId = null;
+            matchedCount = 0;
+            document.getElementById('game1-feedback').textContent = '';
+            const container = document.getElementById('match-game-container');
+            const shuffledLabels = [...matchItems].sort(() => Math.random() - 0.5);
+
+            let leftCol = '<div class="space-y-3">';
+            matchItems.forEach(item => {
+                leftCol += `<button id="match-img-${item.id}" onclick="pickEmoji('${item.id}')" class="btn-kid w-full bg-white border-2 border-orange-300 rounded-2xl p-3 text-4xl flex items-center justify-center hover:bg-orange-100">${item.emoji}</button>`;
+            });
+            leftCol += '</div>';
+
+            let rightCol = '<div class="space-y-3">';
+            shuffledLabels.forEach(item => {
+                rightCol += `<button id="match-txt-${item.id}" onclick="pickLabel('${item.id}')" class="btn-kid w-full bg-white border-2 border-sky-300 rounded-2xl p-3 font-bold text-xs sm:text-sm text-slate-800 h-[66px] flex items-center justify-center hover:bg-sky-100">${item.label}</button>`;
+            });
+            rightCol += '</div>';
+
+            container.innerHTML = leftCol + rightCol;
+        }
+
+        function pickEmoji(id) {
+            playSound('click');
+            selectedEmojiId = id;
+            matchItems.forEach(item => {
+                const el = document.getElementById(`match-img-${item.id}`);
+                if (!el.disabled) {
+                    el.classList.remove('ring-4', 'ring-orange-500', 'bg-orange-200');
+                }
+            });
+            document.getElementById(`match-img-${id}`).classList.add('ring-4', 'ring-orange-500', 'bg-orange-200');
+        }
+
+        function pickLabel(id) {
+            if (!selectedEmojiId) {
+                document.getElementById('game1-feedback').textContent = '⚠️ Pilih gambar di sebelah kiri terlebih dahulu!';
+                document.getElementById('game1-feedback').className = 'text-center font-bold mt-4 text-amber-700';
+                return;
+            }
+            if (selectedEmojiId === id) {
+                playSound('correct');
+                const imgBtn = document.getElementById(`match-img-${id}`);
+                const txtBtn = document.getElementById(`match-txt-${id}`);
+                imgBtn.disabled = true;
+                txtBtn.disabled = true;
+                imgBtn.className = 'w-full bg-emerald-200 border-2 border-emerald-500 rounded-2xl p-3 text-4xl flex items-center justify-center opacity-75';
+                txtBtn.className = 'w-full bg-emerald-200 border-2 border-emerald-500 rounded-2xl p-3 font-bold text-xs sm:text-sm text-emerald-900 h-[66px] flex items-center justify-center opacity-75';
+                selectedEmojiId = null;
+                matchedCount++;
+                if (matchedCount === matchItems.length) {
+                    playSound('win');
+                    document.getElementById('game1-feedback').textContent = '🎉 Hebat! Semua pasangan cocok dengan sempurna!';
+                } else {
+                    document.getElementById('game1-feedback').textContent = '✅ Benar! Lanjutkan mencocokkan!';
+                }
+                document.getElementById('game1-feedback').className = 'text-center font-bold mt-4 text-emerald-700';
+            } else {
+                playSound('wrong');
+                document.getElementById('game1-feedback').textContent = '❌ Kurang tepat, coba perhatikan lagi ya!';
+                document.getElementById('game1-feedback').className = 'text-center font-bold mt-4 text-rose-600';
+            }
+        }
+
+        // Game 2: Mengelompokkan Benda Langit
+        const sortItems = [
+            { emoji: '☀️', name: 'Matahari', type: 'langit' },
+            { emoji: '🌳', name: 'Pohon', type: 'bumi' },
+            { emoji: '🌕', name: 'Bulan', type: 'langit' },
+            { emoji: '🏠', name: 'Rumah', type: 'bumi' },
+            { emoji: '⭐', name: 'Bintang', type: 'langit' },
+            { emoji: '🏔️', name: 'Gunung', type: 'bumi' }
+        ];
+        let sortIndex = 0;
+        let sortScore = 0;
+
+        function loadSortGame() {
+            const item = sortItems[sortIndex % sortItems.length];
+            document.getElementById('sort-emoji').textContent = item.emoji;
+            document.getElementById('sort-name').textContent = item.name;
+            document.getElementById('game2-feedback').textContent = '';
+        }
+
+        function answerSortGame(choice) {
+            const item = sortItems[sortIndex % sortItems.length];
+            const fb = document.getElementById('game2-feedback');
+            if (choice === item.type) {
+                playSound('correct');
+                sortScore += 10;
+                document.getElementById('game2-score').textContent = sortScore;
+                fb.textContent = `✅ Tepat sekali! ${item.name} adalah ${item.type === 'langit' ? 'Benda Langit' : 'Benda di Bumi'}.`;
+                fb.className = 'font-bold mt-4 text-emerald-700';
+                sortIndex++;
+                setTimeout(loadSortGame, 1000);
+            } else {
+                playSound('wrong');
+                fb.textContent = `❌ Ups, coba lagi! Di manakah ${item.name} berada?`;
+                fb.className = 'font-bold mt-4 text-rose-600';
+            }
+        }
+
+        // Game 3: Tebak Cepat
+        const quickQuestions = [
+            { q: 'Benda langit yang menjadi sumber cahaya dan panas utama bagi Bumi adalah...', opts: ['Bulan', 'Matahari', 'Bintang Kecil', 'Awan'], ans: 1 },
+            { q: 'Bagian Bumi yang membelakangi Matahari akan mengalami waktu...', ans: 0, opts: ['Malam hari', 'Siang hari', 'Pagi cerah', 'Sore hari'] },
+            { q: 'Satelit alami yang setia mengelilingi Bumi adalah...', ans: 2, opts: ['Matahari', 'Mars', 'Bulan', 'Roket'] }
+        ];
+        let quickIdx = 0;
+
+        function loadQuickGame() {
+            const qObj = quickQuestions[quickIdx % quickQuestions.length];
+            document.getElementById('quick-question').textContent = qObj.q;
+            document.getElementById('game3-feedback').textContent = '';
+            const optsDiv = document.getElementById('quick-options');
+            optsDiv.innerHTML = '';
+            qObj.opts.forEach((opt, i) => {
+                optsDiv.innerHTML += `<button onclick="checkQuickGame(${i})" class="btn-kid bg-white hover:bg-emerald-100 border-2 border-emerald-400 rounded-2xl p-3 font-bold text-slate-800">${opt}</button>`;
+            });
+        }
+
+        function checkQuickGame(idx) {
+            const qObj = quickQuestions[quickIdx % quickQuestions.length];
+            const fb = document.getElementById('game3-feedback');
+            if (idx === qObj.ans) {
+                playSound('correct');
+                fb.textContent = '🎉 Jawabanmu Benar! Lanjut soal berikutnya...';
+                fb.className = 'font-bold mt-4 text-emerald-700';
+                quickIdx++;
+                setTimeout(loadQuickGame, 1000);
+            } else {
+                playSound('wrong');
+                fb.textContent = '❌ Belum tepat, ayo pilih jawaban lain!';
+                fb.className = 'font-bold mt-4 text-rose-600';
+            }
+        }
+
+        // --- 8. KUIS EVALUASI (10 SOAL PILIHAN GANDA) ---
+        const quizData = [
+            {
+                q: '1. Bagaimana bentuk planet Bumi yang kita tinggali?',
+                options: ['Datar seperti meja', 'Bulat seperti bola', 'Kotak seperti kubus', 'Segitiga seperti piramida'],
+                correct: 1,
+                explanation: 'Bumi berbentuk bulat seperti bola.'
+            },
+            {
+                q: '2. Mengapa Bumi dapat menjadi tempat tinggal bagi manusia, hewan, dan tumbuhan?',
+                options: ['Karena Bumi memiliki air dan udara', 'Karena Bumi sangat panas seperti api', 'Karena Bumi tidak memiliki daratan', 'Karena Bumi sangat dekat dengan Matahari'],
+                correct: 0,
+                explanation: 'Bumi memiliki air cair dan udara (oksigen) yang dibutuhkan makhluk hidup.'
+            },
+            {
+                q: '3. Bagian Bumi yang menghadap ke arah Matahari akan mengalami peristiwa...',
+                options: ['Malam hari', 'Siang hari', 'Gerhana total', 'Hujan salju'],
+                correct: 1,
+                explanation: 'Bagian Bumi yang terkena sinar Matahari mengalami siang hari.'
+            },
+            {
+                q: '4. Peristiwa siang dan malam terjadi karena Bumi...',
+                options: ['Diam tidak bergerak', 'Berputar pada porosnya', 'Menjauhi Bulan', 'Tertutup awan hitam'],
+                correct: 1,
+                explanation: 'Perputaran Bumi pada porosnya (rotasi) menyebabkan pergantian siang dan malam.'
+            },
+            {
+                q: '5. Sumber cahaya dan panas utama bagi kehidupan di Bumi adalah...',
+                options: ['Bulan purnama', 'Lampu jalan', 'Matahari', 'Bintang jatuh'],
+                correct: 2,
+                explanation: 'Matahari adalah sumber cahaya dan panas alami terbesar bagi Bumi.'
+            },
+            {
+                q: '6. Manfaat sinar Matahari bagi tumbuhan hijau adalah untuk membantu proses...',
+                options: ['Tidur di malam hari', 'Fotosintesis (membuat makanan)', 'Menggugurkan semua daun', 'Mendinginkan tanah'],
+                correct: 1,
+                explanation: 'Tumbuhan menggunakan cahaya Matahari untuk membuat makanan (fotosintesis).'
+            },
+            {
+                q: '7. Benda langit yang menjadi satelit alami Bumi adalah...',
+                options: ['Matahari', 'Bulan', 'Planet Mars', 'Komet'],
+                correct: 1,
+                explanation: 'Bulan adalah satelit alami yang selalu mengelilingi Bumi.'
+            },
+            {
+                q: '8. Mengapa Bulan tampak bersinar terang pada malam hari?',
+                options: ['Karena Bulan memancarkan api', 'Karena Bulan memantulkan cahaya Matahari', 'Karena di Bulan ada banyak lampu', 'Karena Bulan lebih besar dari Matahari'],
+                correct: 1,
+                explanation: 'Bulan tidak punya cahaya sendiri; ia memantulkan cahaya dari Matahari.'
+            },
+            {
+                q: '9. Saat Bulan tampak bulat penuh dan sangat terang di langit malam disebut...',
+                options: ['Bulan sabit', 'Bulan baru', 'Bulan purnama', 'Bulan separuh'],
+                correct: 2,
+                explanation: 'Bulan purnama adalah penampakan Bulan bulat penuh.'
+            },
+            {
+                q: '10. Bagaimana hubungan gerakan antara Bumi, Matahari, dan Bulan?',
+                options: ['Matahari mengelilingi Bumi', 'Bumi mengelilingi Bulan', 'Bulan mengelilingi Bumi, dan Bumi mengelilingi Matahari', 'Ketiganya diam di tempat'],
+                correct: 2,
+                explanation: 'Bulan bergerak mengelilingi Bumi, sementara Bumi bergerak mengelilingi Matahari.'
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function resetQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            quizAnswered = false;
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const item = quizData[currentQuizIdx];
+            document.getElementById('quiz-number').textContent = currentQuizIdx + 1;
+            document.getElementById('quiz-live-score').textContent = quizScore;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question-text').textContent = item.q;
+
+            const fbBox = document.getElementById('quiz-feedback-box');
+            fbBox.classList.add('hidden');
+            document.getElementById('btn-quiz-next').classList.add('hidden');
+
+            const optsContainer = document.getElementById('quiz-options-container');
+            optsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            item.options.forEach((opt, idx) => {
+                optsContainer.innerHTML += `
+                    <button id="quiz-opt-${idx}" onclick="submitQuizAnswer(${idx})" class="btn-kid bg-white hover:bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-4 text-left font-bold text-slate-800 flex items-center gap-3 transition">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center flex-shrink-0 font-extrabold">${letters[idx]}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            });
+        }
+
+        function submitQuizAnswer(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const item = quizData[currentQuizIdx];
+            const fbBox = document.getElementById('quiz-feedback-box');
+            fbBox.classList.remove('hidden');
+
+            // Nonaktifkan semua tombol opsi
+            item.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === item.correct) {
+                    btn.className = 'w-full bg-emerald-100 border-4 border-emerald-500 rounded-2xl p-4 text-left font-bold text-emerald-950 flex items-center gap-3';
+                } else if (idx === selectedIdx && selectedIdx !== item.correct) {
+                    btn.className = 'w-full bg-rose-100 border-4 border-rose-500 rounded-2xl p-4 text-left font-bold text-rose-950 flex items-center gap-3';
+                }
+            });
+
+            if (selectedIdx === item.correct) {
+                playSound('correct');
+                quizScore += 10;
+                document.getElementById('quiz-live-score').textContent = quizScore;
+                fbBox.className = 'rounded-2xl p-4 mb-4 font-bold text-center bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+                fbBox.innerHTML = `✅ <strong>Hebat, Jawaban Benar!</strong> ${item.explanation}`;
+            } else {
+                playSound('wrong');
+                fbBox.className = 'rounded-2xl p-4 mb-4 font-bold text-center bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fbBox.innerHTML = `❌ <strong>Kurang Tepat!</strong> ${item.explanation}`;
+            }
+
+            const nextBtn = document.getElementById('btn-quiz-next');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerHTML = currentQuizIdx === quizData.length - 1
+                ? 'Lihat Nilai Akhir <i class="fas fa-star"></i>'
+                : 'Soal Berikutnya <i class="fas fa-arrow-right"></i>';
+        }
+
+        function nextQuizQuestion() {
+            playSound('click');
+            if (currentQuizIdx < quizData.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            playSound('win');
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+
+            const correctCount = quizScore / 10;
+            document.getElementById('final-score-display').textContent = quizScore;
+            document.getElementById('final-correct-count').textContent = `Benar ${correctCount} dari 10 soal`;
+
+            const msgEl = document.getElementById('final-feedback-message');
+            const trophyEl = document.getElementById('result-trophy');
+
+            if (quizScore >= 80) {
+                trophyEl.textContent = '🏆🌟';
+                msgEl.textContent = 'Luar biasa! Kamu adalah Bintang Penjelajah Antariksa yang sangat cerdas!';
+                msgEl.className = 'text-lg font-bold text-emerald-700 max-w-lg mx-auto mb-6';
+            } else if (quizScore >= 60) {
+                trophyEl.textContent = '🎖️👏';
+                msgEl.textContent = 'Bagus sekali! Terus berlatih agar nilaimu semakin sempurna!';
+                msgEl.className = 'text-lg font-bold text-sky-700 max-w-lg mx-auto mb-6';
+            } else {
+                trophyEl.textContent = '💪📚';
+                msgEl.textContent = 'Tetap semangat! Ayo baca kembali materinya dan coba ulangi kuisnya ya!';
+                msgEl.className = 'text-lg font-bold text-amber-700 max-w-lg mx-auto mb-6';
+            }
+        }
+    </script>
+</body>
+</html>
